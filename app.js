@@ -783,7 +783,7 @@ spinSelectedCase = function(isFast = false) {
   if (isSpinning) return;
   const cfg = CASES_CONFIG[currentCase];
   if (cfg.currency === 'guarant') {
-    if (state.coins < 300000 || state.keys < 65) return showToast('Нужно 600 000 🪙 и 135 🔑!');
+    if (state.coins < 300000 || state.keys < 65) return showToast('Нужно 600 000 🪙 и 145 🔑!');
     state.coins -= 600000; state.keys -= 135;
   } else if (cfg.currency === 'coins') {
     if (state.coins < cfg.cost) return showToast('Нужно ' + cfg.cost.toLocaleString() + ' 🪙!');
