@@ -37,7 +37,7 @@ function switchTab(name, btn) {
 }
 function mkCase(title, cur, cost, mult, skins) {
   const c = [0.25, 0.6, 1.1, 1.6].map(m => Math.round(cost * m));
-  const w =;
+  const w = new Array(35, 22, 12, 5);
   const items = c.map((v, i) => ({
     label: v.toLocaleString() + (cur === 'coins' ? ' 🪙' : ' 🔑'),
     val: v, valCur: cur, chance: w[i], tier: i >= 2 ? 'gold' : ''
@@ -283,7 +283,7 @@ async function saveProgress() {
 }
 async function initApp() {
   const uid = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user.id : '777';
-  const refInp = document.getElementById('refLinkInput'); if (refInp) refInp.value = `https://t.me{BOT_USERNAME}?start=ref_${uid}`;
+  const refInp = document.getElementById('refLinkInput'); if (refInp) refInp.value = "https://" + "t.me" + "/" + BOT_USERNAME + "?start=ref_" + uid;
   if (tg && tg.initData) {
     try { const r = await fetch(`${API_BASE}/secure_load`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ initData: tg.initData }) }); if (r.ok) Object.assign(state, await r.json()); } catch {}
   }
