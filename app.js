@@ -822,5 +822,16 @@ gRaw.push(['Deagle | Printstream', 16.00, 350, 640, 1.3, 'red'], ['AWP | Asiimov
 CASES_CONFIG.guarant_300k = {
   title: '👑 Гарант-кейс ($1.50–$25)', costText: '300 000 🪙 + 65 🔑',
   currency: 'guarant', costCoins: 300000, costKeys: 65,
-  items: gRaw.map(x => ({ label: x + ' ($' + x + ')', chance: x + '%', chanceNum: x, tier: x, skin: { name: x, price: x, sellKeys: x, sellStars: x } }))
+    items: gRaw.map(x => ({ label: x.at(0) + ' ($' + x.at(1) + ')', chance: x.at(4) + '%', chanceNum: x.at(4), tier: x.at(5), skin: { name: x.at(0), price: x.at(1), sellKeys: x.at(2), sellStars: x.at(3) } }))
+};
+const baseInv = renderInventory;
+renderInventory = function() {
+  baseInv();
+  document.querySelectorAll('#invList .inv-item').forEach((row, i) => {
+    const it = state.inventory.at(i), act = row.querySelector('.inv-actions');
+    if (it && act && !act.querySelector('.st-btn')) {
+      const st = it.sellStars || Math.max(5, Math.round(it.price * 40));
+      act.insertAdjacentHTML('afterbegin', `<button class="btn btn-blue btn-sm st-btn" style="margin:0" onclick="state.stars+=${st};state.inventory.splice(${i},1);showToast('+${st} ⭐!');updateUI()">+${st} ⭐</button>`);
+    }
+  });
 };
