@@ -806,11 +806,19 @@ spinSelectedCase = function(isFast = false) {
   setTimeout(() => { track.style.transition = `transform ${dur}ms cubic-bezier(0.15,0.85,0.25,1)`; track.style.transform = `translateX(-${off}px)`; }, 30);
   setTimeout(() => {
     isSpinning = false;
-    if (chosen.skin) { pushLiveDrop('@Вы', chosen.skin.name, chosen.skin.price >= 5 ? 'rare' : 'pink'); openWinModal(chosen.skin); }
-    else if (chosen.coins) { state.coins += chosen.coins; showToast('Выпало: ' + chosen.coins.toLocaleString() + ' 🪙'); updateUI(); }
-    else { state.keys += (chosen.keys || 1); showToast('Выпало: ' + (chosen.keys || 1) + ' 🔑'); updateUI(); }
-  }, dur + 120);
-};
+        if (chosen.skin) { pushLiveDrop('@Вы', chosen.skin.name, 'pink'); openWinModal(chosen.skin); }
+    else if (chosen.label.includes('$')) {
+      const m = chosen.label.match(/^(.+?)\s*\(\$(\d+(?:\.\d+)?)\)/);
+      const sk = { name: m ? m.at(1) : chosen.label, price: m ? parseFloat(m.at(2)) : 0.25, sellKeys: m ? Math.max(3, Math.round(parseFloat(m.at(2))*24)) : 6 };
+      pushLiveDrop('@Вы', sk.name, 'pink'); openWinModal(sk);
+    } else if (chosen.label.includes('🪙')) {
+      const c = parseInt(chosen.label.replace(/\D/g, ''), 10) || 1000;
+      state.coins += c; showToast('Выпало: ' + c.toLocaleString() + ' 🪙'); updateUI();
+    } else {
+      const k = parseInt(chosen.label.replace(/\D/g, ''), 10) || 1;
+      state.keys += k; showToast('Выпало: ' + k + ' 🔑'); updateUI();
+    }
+
 const gRaw = [
   ['AK-47 | Slate', 1.50, 35, 60, 34, 'gold'],
   ['M4A4 | Magnesium', 1.80, 42, 72, 26, 'gold'],
