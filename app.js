@@ -830,8 +830,8 @@ const gRaw = [
 gRaw.push(['AWP | Neo-Noir', 7.50, 165, 300, 1.2, 'red'], ['AK-47 | Ice Coaled', 11.00, 240, 440, 0.6, 'red']);
 gRaw.push(['Deagle | Printstream', 16.00, 350, 640, 0.3, 'red'], ['AWP | Asiimov', 25.00, 550, 1000, 0.1, 'red']);
 CASES_CONFIG.guarant_300k = {
-  title: '👑 Гарант-кейс ($1.50–$25)', costText: '300 000 🪙 + 65 🔑',
-  currency: 'guarant', costCoins: 300000, costKeys: 65,
+  title: '👑 Гарант-кейс ($1.50–$25)', costText: '600 000 🪙 + 145 🔑',
+  currency: 'guarant', costCoins: 600000, costKeys: 145,
     items: gRaw.map(x => ({ label: x.at(0) + ' ($' + x.at(1) + ')', chance: x.at(4) + '%', chanceNum: x.at(4), tier: x.at(5), skin: { name: x.at(0), price: x.at(1), sellKeys: x.at(2), sellStars: x.at(3) } }))
 };
 const baseInv = renderInventory;
