@@ -818,6 +818,8 @@ spinSelectedCase = function(isFast = false) {
       const k = parseInt(chosen.label.replace(/\D/g, ''), 10) || 1;
       state.keys += k; showToast('Выпало: ' + k + ' 🔑'); updateUI();
     }
+  }, dur + 120);
+};
 
 const gRaw = [
   ['AK-47 | Slate', 1.50, 35, 60, 34, 'gold'],
