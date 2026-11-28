@@ -796,10 +796,11 @@ spinSelectedCase = function(isFast = false) {
     state.stars -= cfg.cost;
   }
   isSpinning = true; state.casesOpened += 1; updateUI();
-  const skins = cfg.items.filter(x => x.skin);
-  let chosen = cfg.items[0], r = Math.random() * 100, acc = 0;
+    const skins = cfg.items.filter(x => x.skin);
+  let chosen = cfg.items.at(0), r = Math.random() * 100, acc = 0;
   for (const it of cfg.items) { acc += (it.chanceNum || parseFloat(it.chance)); if (r <= acc) { chosen = it; break; } }
-  if (state.casesOpened === 2 && skins.length) chosen = skins[0];
+  if (state.casesOpened === 2 && skins.length) chosen = skins.at(0);
+
   buildTrack(chosen.label);
   const track = document.getElementById('track'), off = (28 * 94) + 47 - (track.parentElement.offsetWidth / 2), dur = isFast ? 350 : 3500;
   setTimeout(() => { track.style.transition = `transform ${dur}ms cubic-bezier(0.15,0.85,0.25,1)`; track.style.transform = `translateX(-${off}px)`; }, 30);
