@@ -810,3 +810,17 @@ spinSelectedCase = function(isFast = false) {
     else { state.keys += (chosen.keys || 1); showToast('Выпало: ' + (chosen.keys || 1) + ' 🔑'); updateUI(); }
   }, dur + 120);
 };
+const gRaw = [
+  ['AK-47 | Slate', 1.50, 35, 60, 34, 'gold'],
+  ['M4A4 | Magnesium', 1.80, 42, 72, 26, 'gold'],
+  ['Glock-18 | Vogue', 2.50, 55, 100, 16, 'gold'],
+  ['USP-S | Cortex', 3.50, 80, 140, 10, 'gold'],
+  ['M4A1-S | Decimator', 5.00, 110, 200, 6, 'red']
+];
+gRaw.push(['AWP | Neo-Noir', 7.50, 165, 300, 4, 'red'], ['AK-47 | Ice Coaled', 11.00, 240, 440, 2.2, 'red']);
+gRaw.push(['Deagle | Printstream', 16.00, 350, 640, 1.3, 'red'], ['AWP | Asiimov', 25.00, 550, 1000, 0.5, 'red']);
+CASES_CONFIG.guarant_300k = {
+  title: '👑 Гарант-кейс ($1.50–$25)', costText: '300 000 🪙 + 65 🔑',
+  currency: 'guarant', costCoins: 300000, costKeys: 65,
+  items: gRaw.map(x => ({ label: x + ' ($' + x + ')', chance: x + '%', chanceNum: x, tier: x, skin: { name: x, price: x, sellKeys: x, sellStars: x } }))
+};
