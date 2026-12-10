@@ -759,15 +759,38 @@ function sellWonForStars() {
   showToast(`Продано за +${st} ⭐!`); updateUI();
 }
 async function withdrawStarsToTg() {
-  const amt = Math.floor(Number(prompt('Сколько Stars вывести в Telegram? (мин. 50 ⭐)', state.stars) || 0));
-  if (amt < 50 || state.stars < amt) return showToast('Минимум 50 ⭐ или не хватает баланса!');
-  const res = await fetch(`${API_BASE}/withdraw_stars`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ initData: getInitData(), amount: amt, adminId: ADMIN_CHAT_ID })
-  });
-  const d = await res.json();
-  if (!res.ok) return showToast(d.error || 'Ошибка вывода');
-  state.stars = d.stars; showToast(`✅ Заявка на ${amt} ⭐ отправлена админу!`); updateUI();
+  const amt = Math.floor(Number(
+    prompt('Сколько Stars вывести в Telegram? (мин. 50 ⭐)', state.stars) || 0
+  ));
+
+  if (amt < 50 || state.stars < amt) {
+    return showToast('Минимум 50 ⭐ или не хватает баланса!');
+  }
+
+  const requestId = crypto.randomUUID();
+
+  try {
+    const res = await fetch(`${API_BASE}/withdraw_stars`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        initData: getInitData(),
+        amount: amt,
+        requestId
+      })
+    });
+
+    const d = await res.json();
+
+    if (!res.ok) return showToast(d.error || 'Ошибка вывода');
+
+    state.stars = d.stars;
+    showToast(`✅ Заявка на ${amt} ⭐ отправлена админу!`);
+    updateUI();
+
+  } catch (e) {
+    showToast('Ошибка соединения. Попробуй позже.');
+  }
 }
 const origRenderInv = renderInventory;
 renderInventory = function() {
