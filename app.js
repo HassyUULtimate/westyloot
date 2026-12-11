@@ -679,13 +679,24 @@ function getInitData() {
 function saveProgress() {
     if (!isCloudLoaded) return;
     clearTimeout(saveTimer);
+
     saveTimer = setTimeout(() => {
         const initData = getInitData();
         if (!initData) return;
+
+        const currentStars = Number(state.stars || 0);
+        const starDelta = lastSavedStars === null
+            ? 0
+            : Number((currentStars - lastSavedStars).toFixed(2));
+
         fetch(`${API_BASE}/secure_save`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ initData: initData, state: state })
+            body: JSON.stringify({
+                initData: initData,
+                state: state,
+                starDelta: starDelta
+            })
         }).then(r => {
             if (r.status === 403) {
                 showToast('Попытка взлома заблокирована сервером!');
@@ -694,7 +705,6 @@ function saveProgress() {
         }).catch(() => {});
     }, 500);
 }
-
 const origUpdateUI = updateUI;
 updateUI = function() {
     origUpdateUI();
@@ -719,6 +729,7 @@ if (initDataOnLoad) {
         .then(serverData => {
             if (serverData && typeof serverData.coins === 'number') {
                 state = { ...state, ...serverData };
+    lastSavedStars = Number(state.stars || 0);
             }
             isCloudLoaded = true;
             origUpdateUI();
