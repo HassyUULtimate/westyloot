@@ -671,7 +671,8 @@ setInterval(() => {
 let isCloudLoaded = false;
 let saveTimer = null;
 let lastSavedStars = null;
-
+let pendingStarSaveId = null;
+let saveInFlight = false;
 function getInitData() {
     return (tg && tg.initData) ? tg.initData : "";
 }
