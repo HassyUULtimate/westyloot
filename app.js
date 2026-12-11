@@ -797,9 +797,9 @@ renderInventory = function() {
   origRenderInv();
   const list = document.getElementById('invList');
   if (list && !document.getElementById('wdStarsBtn')) {
-    list.insertAdjacentHTML('beforebegin', `<button id="wdStarsBtn" class="btn btn-green" style="margin-bottom:10px;" onclick="withdrawStarsToTg()">⭐ Вывести Stars в Telegram (${state.stars} ⭐)</button>`);
+list.insertAdjacentHTML('beforebegin', `<button id="wdStarsBtn" class="btn btn-green" style="margin-bottom:10px;" onclick="withdrawStarsToTg()">⭐ Вывести Stars в Telegram (${Number(state.stars || 0).toFixed(2)} ⭐)</button>`);
   } else if (document.getElementById('wdStarsBtn')) {
-    document.getElementById('wdStarsBtn').innerText = `⭐ Вывести Stars в Telegram (${state.stars} ⭐)`;
+document.getElementById('wdStarsBtn').innerText = `⭐ Вывести Stars в Telegram (${Number(state.stars || 0).toFixed(2)} ⭐)`;
   }
 };
 spinSelectedCase = function(isFast = false) {
