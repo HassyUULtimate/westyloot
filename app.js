@@ -678,36 +678,57 @@ function getInitData() {
 }
 
 function saveProgress() {
-    if (!isCloudLoaded) return;
+    if (!isCloudLoaded || saveInFlight) return;
     clearTimeout(saveTimer);
 
-    saveTimer = setTimeout(() => {
+    saveTimer = setTimeout(async () => {
         const initData = getInitData();
         if (!initData) return;
 
         const currentStars = Number(state.stars || 0);
+
+        if (pendingStarSaveId === null) {
+            pendingStarSaveId = crypto.randomUUID();
+        }
+
+        const saveId = pendingStarSaveId;
         const starDelta = lastSavedStars === null
             ? 0
             : Number((currentStars - lastSavedStars).toFixed(2));
 
-        fetch(`${API_BASE}/secure_save`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                initData: initData,
-                state: state,
-                starDelta: starDelta
-            })
-        }).then(r => {
-            if (r.ok) {
-                lastSavedStars = currentStars;
-            }
+        saveInFlight = true;
 
-            if (r.status === 403) {
+        try {
+            const response = await fetch(`${API_BASE}/secure_save`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    initData,
+                    state,
+                    starDelta,
+                    saveId
+                })
+            });
+
+            if (response.status === 403) {
                 showToast('Попытка взлома заблокирована сервером!');
                 setTimeout(() => location.reload(), 1000);
+                return;
             }
-        }).catch(() => {});
+
+            if (!response.ok) return;
+
+            const result = await response.json();
+
+            if (result.ok) {
+                lastSavedStars = currentStars;
+                pendingStarSaveId = null;
+            }
+        } catch (e) {
+            // При ошибке сохраняем тот же saveId для безопасного повтора
+        } finally {
+            saveInFlight = false;
+        }
     }, 500);
 }
 const origUpdateUI = updateUI;
