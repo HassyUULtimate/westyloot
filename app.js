@@ -670,6 +670,7 @@ setInterval(() => {
 
 let isCloudLoaded = false;
 let saveTimer = null;
+let lastSavedStars = null;
 
 function getInitData() {
     return (tg && tg.initData) ? tg.initData : "";
