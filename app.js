@@ -678,8 +678,13 @@ function getInitData() {
 }
 
 function saveProgress() {
-    if (!isCloudLoaded || saveInFlight) return;
+    if (!isCloudLoaded) return;
     clearTimeout(saveTimer);
+
+    if (saveInFlight) {
+        saveTimer = setTimeout(saveProgress, 600);
+        return;
+    }
 
     saveTimer = setTimeout(async () => {
         const initData = getInitData();
@@ -696,6 +701,7 @@ function saveProgress() {
             ? 0
             : Number((currentStars - lastSavedStars).toFixed(2));
 
+        const stateToSave = { ...state };
         saveInFlight = true;
 
         try {
@@ -704,7 +710,7 @@ function saveProgress() {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     initData,
-                    state,
+                    state: stateToSave,
                     starDelta,
                     saveId
                 })
@@ -721,13 +727,26 @@ function saveProgress() {
             const result = await response.json();
 
             if (result.ok) {
-                lastSavedStars = currentStars;
+                const currentLocalStars = Number(state.stars || 0);
+                const changesDuringSave = Number(
+                    (currentLocalStars - currentStars).toFixed(2)
+                );
+
+                state.stars = Number(
+                    (Number(result.stars) + changesDuringSave).toFixed(2)
+                );
+
+                lastSavedStars = Number(result.stars);
                 pendingStarSaveId = null;
             }
         } catch (e) {
-            // При ошибке сохраняем тот же saveId для безопасного повтора
+            // При ошибке сохраняем тот же saveId для повтора
         } finally {
             saveInFlight = false;
+
+            if (lastSavedStars !== Number(state.stars || 0)) {
+                saveProgress();
+            }
         }
     }, 500);
 }
