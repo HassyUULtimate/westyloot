@@ -698,6 +698,10 @@ function saveProgress() {
                 starDelta: starDelta
             })
         }).then(r => {
+            if (r.ok) {
+                lastSavedStars = currentStars;
+            }
+
             if (r.status === 403) {
                 showToast('Попытка взлома заблокирована сервером!');
                 setTimeout(() => location.reload(), 1000);
