@@ -239,7 +239,6 @@ function watchAd() {
 
 function stepFreeAutoClicker() {
     showToast('Бесплатный автокликер временно отключён');
-    });
 }
 
 function buyVipAutoClicker() {
