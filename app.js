@@ -764,28 +764,36 @@ const savedTrade = localStorage.getItem('westyloot_trade');
 if (savedTrade && document.getElementById('tradeUrl')) document.getElementById('tradeUrl').value = savedTrade;
 
 const initDataOnLoad = getInitData();
+
 if (initDataOnLoad) {
     fetch(`${API_BASE}/secure_load`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ initData: initDataOnLoad })
     })
-        .then(r => r.json())
+        .then(async r => {
+            if (!r.ok) throw new Error('Ошибка сервера: ' + r.status);
+            return await r.json();
+        })
         .then(serverData => {
-            if (serverData && typeof serverData.coins === 'number') {
-                state = { ...state, ...serverData };
-    lastSavedStars = Number(state.stars || 0);
+            if (!serverData || typeof serverData.coins !== 'number') {
+                throw new Error('Некорректные данные профиля');
             }
+
+            state = { ...state, ...serverData };
+            lastSavedStars = Number(state.stars || 0);
             isCloudLoaded = true;
             origUpdateUI();
         })
-        .catch(() => {
-            isCloudLoaded = true;
+        .catch(e => {
+            isCloudLoaded = false;
             origUpdateUI();
+            showToast('Ошибка загрузки! Сохранение заблокировано.');
         });
 } else {
-    isCloudLoaded = true;
+    isCloudLoaded = false;
     origUpdateUI();
+    showToast('Не удалось получить данные Telegram.');
 }
 function makeCoinCase(t, cost, c, s) {
   const pts = [], sum = c[1]+c[3]+c[5]+c[7] + s.reduce((a, b) => a + b.chance, 0);
