@@ -238,21 +238,7 @@ function watchAd() {
 }
 
 function stepFreeAutoClicker() {
-    if (state.acEndTime && state.acEndTime > Date.now()) return showToast(Автокликер временно отключён);
-    runRewardedAd(() => {
-        state.acAdProgress = (state.acAdProgress || 0) + 1;
-        state.adsWeek += 1;
-        state.adsMonth += 1;
-        if (state.acAdProgress >= 5) {
-            state.acAdProgress = 0;
-            state.acSpeed = 2;
-            state.acEndTime = Date.now() + 3600 * 1000;
-            state.acLastTick = Date.now();
-            showToast(Кликер отключен);
-        } else {
-            showToast(Кликер отключен);
-        }
-        updateUI();
+    showToast('Бесплатный автокликер временно отключён');
     });
 }
 
