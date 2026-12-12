@@ -772,10 +772,11 @@ if (initDataOnLoad) {
         body: JSON.stringify({ initData: initDataOnLoad })
     })
         .then(async r => {
-            const data = await r.json();
-if (!r.ok) throw new Error(data.error || 'HTTP ' + r.status);
-return data;
-        .then(serverData => {
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || 'HTTP ' + r.status);
+    return data;
+})
+.then(serverData => {
             if (!serverData || typeof serverData.coins !== 'number') {
                 throw new Error('Некорректные данные профиля');
             }
