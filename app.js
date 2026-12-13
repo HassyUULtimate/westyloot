@@ -919,3 +919,28 @@ renderInventory = function() {
     }
   });
 };
+function showIntro2() {
+    try { if (localStorage.getItem('westyloot_intro')) return; } catch (e) {}
+
+    const box = document.createElement('div');
+    box.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:20px;';
+    box.innerHTML = `
+        <div style="background:#1a1f33;color:#fff;border-radius:16px;padding:20px;max-width:340px;width:100%;font-size:14px;line-height:1.6;">
+            <div style="font-size:18px;font-weight:800;margin-bottom:12px;">Добро пожаловать в WestyLoot! 🎮</div>
+            <div>📺 Смотри рекламу и получай 🔑 ключи, а за каждый просмотр ещё и немного ⭐ Stars</div>
+            <div>📦 Открывай кейсы в Магазине и выбивай скины</div>
+            <div>🎡 Крути ежедневное колесо за дополнительные ключи</div>
+            <div>🎁 Забирай награды в Боевом пропуске</div>
+            <div>⭐ Копи Stars и выводи их в Telegram от 50 ⭐ (раздел «Инвентарь»)</div>
+            <button id="introOk" style="margin-top:16px;width:100%;padding:12px;border:0;border-radius:12px;background:#22c55e;color:#fff;font-size:15px;font-weight:800;">Понятно, играем!</button>
+        </div>
+    `;
+    document.body.appendChild(box);
+
+    document.getElementById('introOk').addEventListener('click', () => {
+        try { localStorage.setItem('westyloot_intro', '1'); } catch (e) {}
+        box.remove();
+    });
+}
+
+showIntro();
